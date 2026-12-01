@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141922"/>
+      <stop offset="100%" stop-color="#1f2735"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="540" fill="url(#bg)"/>
+  <circle cx="450" cy="240" r="90" fill="#ff6b2c" fill-opacity="0.14"/>
+  <path d="M270 300h360l-34-85c-6-15-20-25-36-25H340c-16 0-30 10-36 25l-34 85z" fill="#ff6b2c" fill-opacity="0.85"/>
+  <circle cx="340" cy="315" r="34" fill="#0c0f14" stroke="#ff6b2c" stroke-width="8"/>
+  <circle cx="560" cy="315" r="34" fill="#0c0f14" stroke="#ff6b2c" stroke-width="8"/>
+  <text x="450" y="420" text-anchor="middle" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="28" font-weight="700">VeloCity Ride</text>
+  <text x="450" y="454" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">Your ride. Your rules.</text>
+</svg>

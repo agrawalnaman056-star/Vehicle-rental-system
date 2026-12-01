@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VeloCity — Smart Vehicle Rental System frontend project. Explore cars, SUVs, bikes and premium rides.">
+  <title>VeloCity — Your ride. Your rules.</title>
+
+  <!-- Google Fonts for clean startup typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= A. NAVIGATION BAR ================= -->
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">V</span>
+      <span class="brand-text">Velo<span class="brand-accent">City</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+
+    <nav class="nav-links" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#vehicles">Explore Vehicles</a>
+      <a href="#compare">Compare</a>
+      <a href="#bookings">My Bookings</a>
+      <a href="#wishlist">Wishlist <span class="nav-badge" id="wishlistCount">0</span></a>
+      <a href="#vehicles" id="navSearchLink">Search</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch Dark / Light Theme">
+        <span id="themeIcon">☀</span>
+      </button>
+      <a class="btn btn-primary nav-cta" href="#smart-finder">Find My Ride</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= B. HERO SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-tagline">YOUR RIDE. YOUR RULES.</p>
+        <h1>Find your <span class="highlight">perfect ride.</span></h1>
+        <p class="hero-description">
+          From everyday commutes to unforgettable road trips, your next ride is just a booking away.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#vehicles">Explore Vehicles →</a>
+          <a class="btn btn-outline" href="#smart-finder" id="findRideBtn">Find My Ride</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>9</strong>
+            <span>Curated Vehicles</span>
+          </div>
+          <div class="stat-item">
+            <strong>4 Types</strong>
+            <span>Cars, SUVs, Bikes &amp; Premium</span>
+          </div>
+          <div class="stat-item">
+            <strong>Instant</strong>
+            <span>Trip Cost Estimator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Booking Search Panel -->
+      <div class="hero-search-panel">
+        <div class="search-field">
+          <label for="heroLocation">PICKUP LOCATION</label>
+          <input type="text" id="heroLocation" placeholder="e.g. Greater Noida, Delhi">
+        </div>
+
+        <div class="search-field">
+          <label for="heroPickupDate">PICKUP DATE</label>
+          <input type="date" id="heroPickupDate">
+        </div>
+
+        <div class="search-field">
+          <label for="heroReturnDate">RETURN DATE</label>
+          <input type="date" id="heroReturnDate">
+        </div>
+
+        <div class="search-field">
+          <label for="heroVehicleType">VEHICLE TYPE</label>
+          <select id="heroVehicleType">
+            <option value="all">All Vehicles</option>
+            <option value="Car">Cars</option>
+            <option value="SUV">SUVs</option>
+            <option value="Bike">Bikes</option>
+            <option value="Premium">Premium</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary search-panel-btn" id="heroSearchBtn" type="button">
+          Search Rides →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= C & D. EXPLORE VEHICLES + SEARCH & FILTERS ================= -->
+    <section class="section" id="vehicles">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">OUR FLEET</p>
+          <h2>Explore <span class="highlight">Vehicles</span></h2>
+          <p class="section-subtitle">
+            Browse cars, SUVs, bikes, and premium rides with transparent daily pricing.
+          </p>
+        </div>
+
+        <!-- L. SURPRISE RIDE -->
+        <button class="btn btn-secondary" id="surpriseBtn" type="button">
+          🎲 Surprise Me
+        </button>
+      </div>
+
+      <!-- Search and Filter Controls -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="vehicleSearch" placeholder="Search by vehicle name or brand...">
+        </div>
+
+        <div class="filter-controls">
+          <select id="categoryFilter" aria-label="Filter by vehicle category">
+            <option value="all">All Vehicles</option>
+            <option value="Car">Cars</option>
+            <option value="SUV">SUVs</option>
+            <option value="Bike">Bikes</option>
+            <option value="Premium">Premium</option>
+          </select>
+
+          <select id="sortFilter" aria-label="Sort vehicles by price">
+            <option value="default">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+
+          <label class="available-toggle">
+            <input type="checkbox" id="availableFilter">
+            <span>Available Vehicles Only</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Vehicle Cards Grid -->
+      <div class="vehicle-grid" id="vehicleGrid"></div>
+
+      <!-- Empty Search Result Message -->
+      <div class="empty-state hidden" id="emptyVehicles">
+        <p>No vehicles match your search or filter selection.</p>
+        <button class="btn btn-outline-dark" id="resetFiltersBtn" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- ================= I. SMART RIDE FINDER ================= -->
+    <section class="section finder-section" id="smart-finder">
+      <div class="finder-wrapper">
+        <div class="finder-info">
+          <p class="eyebrow">SMART RIDE FINDER</p>
+          <h2>Not sure what <span class="highlight">to pick?</span></h2>
+          <p class="section-subtitle">
+            Answer three quick questions and we will recommend an available vehicle that matches your budget and travel style.
+          </p>
+          <ul class="finder-points">
+            <li>Matches your approximate daily budget</li>
+            <li>Filters by your preferred vehicle category</li>
+            <li>Prioritizes affordability, comfort, or premium feel</li>
+          </ul>
+        </div>
+
+        <div class="finder-card">
+          <div class="form-group">
+            <label for="finderBudget">WHAT IS YOUR APPROXIMATE DAILY BUDGET? (₹)</label>
+            <input type="number" id="finderBudget" min="500" step="100" value="3000" placeholder="e.g. 2500">
+          </div>
+
+          <div class="form-group">
+            <label for="finderType">WHAT TYPE OF VEHICLE DO YOU PREFER?</label>
+            <select id="finderType">
+              <option value="all">Any Type</option>
+              <option value="Car">Car</option>
+              <option value="SUV">SUV</option>
+              <option value="Bike">Bike</option>
+              <option value="Premium">Premium</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="finderPriority">WHAT IS YOUR TOP PRIORITY?</label>
+            <select id="finderPriority">
+              <option value="comfort">Comfort</option>
+              <option value="affordable">Affordability</option>
+              <option value="premium">Premium Experience</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary full-width" id="recommendBtn" type="button">
+            Find My Match →
+          </button>
+
+          <!-- Recommendation Result Box -->
+          <div class="recommendation-box hidden" id="recommendationResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= J. TRIP COST ESTIMATOR & K. VEHICLE COMPARISON ================= -->
+    <section class="section" id="tools">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">PLAN YOUR TRIP</p>
+          <h2>Estimator &amp; <span class="highlight">Compare</span></h2>
+          <p class="section-subtitle">
+            Calculate your estimated trip cost or compare two vehicles side by side.
+          </p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- J. Trip Cost Estimator -->
+        <article class="tool-card" id="estimator">
+          <div class="tool-badge">₹</div>
+          <h3>Trip Cost Estimator</h3>
+          <p class="muted-text">
+            Total Cost = Daily Rental Price × Number of Days
+          </p>
+
+          <div class="form-group">
+            <label for="estimateVehicle">SELECT A VEHICLE</label>
+            <select id="estimateVehicle"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="estimateDays">NUMBER OF RENTAL DAYS</label>
+            <input type="number" id="estimateDays" min="1" max="60" value="3">
+          </div>
+
+          <div class="estimate-summary">
+            <div>
+              <small>ESTIMATED TOTAL COST</small>
+              <p class="estimate-formula" id="estimateFormula">₹0 × 3 days</p>
+            </div>
+            <strong id="estimateTotal">₹0</strong>
+          </div>
+        </article>
+
+        <!-- K. Vehicle Comparison -->
+        <article class="tool-card" id="compare">
+          <div class="tool-badge">⇄</div>
+          <h3>Vehicle Comparison</h3>
+          <p class="muted-text">
+            Select any two vehicles from our fleet to compare specs side by side.
+          </p>
+
+          <div class="compare-selects">
+            <div class="form-group">
+              <label for="compareFirst">VEHICLE 1</label>
+              <select id="compareFirst"></select>
+            </div>
+            <div class="form-group">
+              <label for="compareSecond">VEHICLE 2</label>
+              <select id="compareSecond"></select>
+            </div>
+          </div>
+
+          <div class="compare-table-wrap" id="compareOutput"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= G. MY BOOKINGS ================= -->
+    <section class="section" id="bookings">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">RESERVATIONS</p>
+          <h2>My <span class="highlight">Bookings</span></h2>
+          <p class="section-subtitle">
+            Your saved demo reservations are stored in browser localStorage.
+          </p>
+        </div>
+      </div>
+
+      <div class="booking-list" id="bookingList"></div>
+    </section>
+
+    <!-- ================= H. WISHLIST ================= -->
+    <section class="section" id="wishlist">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">FAVOURITES</p>
+          <h2>My <span class="highlight">Wishlist</span></h2>
+          <p class="section-subtitle">
+            Vehicles you saved for later. Duplicate entries are automatically prevented.
+          </p>
+        </div>
+      </div>
+
+      <div class="vehicle-grid" id="wishlistGrid"></div>
+      <div class="empty-state" id="emptyWishlist">
+        <p>Your wishlist is empty. Click the heart icon on any vehicle card to save it here!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= N. FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="#home">
+          <span class="brand-mark">V</span>
+          <span class="brand-text">Velo<span class="brand-accent">City</span></span>
+        </a>
+        <p class="footer-tagline">Your ride. Your rules.</p>
+        <p class="footer-text">
+          A modern frontend smart vehicle rental showcase built with HTML5, CSS3, and Vanilla JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <p class="footer-text">
+          VeloCity helps travellers explore cars, SUVs, bikes, and premium rides with transparent pricing, easy comparison, and quick trip cost estimation.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-list">
+          <li>Daily Car &amp; Sedan Rentals</li>
+          <li>Weekend SUV &amp; Off-Road Trips</li>
+          <li>City Bike &amp; Cruiser Rides</li>
+          <li>Instant Trip Cost Planning</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Info (Demo)</h4>
+        <ul class="footer-list">
+          <li>Email: hello@velocity-demo.edu</li>
+          <li>Phone: +91 98765 00000 (Demo)</li>
+          <li>Location: Tech Campus Hub, Greater Noida</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 VeloCity. All rights reserved.</p>
+      <p>Student Project Disclaimer: Academic frontend demonstration only. No real reservations or payments are processed.</p>
+    </div>
+  </footer>
+
+  <!-- ================= E. VEHICLE DETAILS MODAL ================= -->
+  <div class="modal hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-backdrop" data-close="detailsModal"></div>
+    <div class="modal-card details-modal-card">
+      <button class="close-btn" data-close="detailsModal" aria-label="Close vehicle details">&times;</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= F. VEHICLE BOOKING MODAL ================= -->
+  <div class="modal hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingHeading">
+    <div class="modal-backdrop" data-close="bookingModal"></div>
+    <div class="modal-card form-modal-card">
+      <button class="close-btn" data-close="bookingModal" aria-label="Close booking form">&times;</button>
+
+      <p class="eyebrow">DEMO RESERVATION</p>
+      <h2 id="bookingHeading">Book Your <span class="highlight">Ride</span></h2>
+      <p class="muted-text">Fill in your details below to calculate cost and confirm a demo booking.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="bookingVehicle">SELECTED VEHICLE</label>
+          <select id="bookingVehicle" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="customerName">CUSTOMER NAME</label>
+          <input type="text" id="customerName" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">EMAIL ADDRESS</label>
+          <input type="email" id="customerEmail" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="bookingLocation">PICKUP LOCATION</label>
+          <input type="text" id="bookingLocation" required placeholder="e.g. Greater Noida, Connaught Place">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingPickupDate">PICKUP DATE</label>
+            <input type="date" id="bookingPickupDate" required>
+          </div>
+          <div class="form-group">
+            <label for="bookingReturnDate">RETURN DATE</label>
+            <input type="date" id="bookingReturnDate" required>
+          </div>
+        </div>
+
+        <div class="cost-preview" id="bookingCostPreview">
+          Select pickup and return dates to see your estimated total cost.
+        </div>
+
+        <div class="form-error hidden" id="bookingError"></div>
+
+        <button class="btn btn-primary full-width" type="submit">
+          Confirm Demo Booking →
+        </button>
+
+        <p class="form-note">
+          Frontend demonstration only. No real payment or reservation is made.
+        </p>
+      </form>
+
+      <!-- Booking Confirmation Box (shown after submit) -->
+      <div class="booking-confirmation hidden" id="bookingConfirmation">
+        <div class="confirm-icon">✓</div>
+        <h3>Demo Booking Confirmed!</h3>
+        <p id="confirmationSummary"></p>
+        <p class="form-note">This is a frontend demo reservation saved locally in your browser.</p>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" id="viewMyBookingsBtn" type="button">View My Bookings</button>
+          <button class="btn btn-outline-dark" data-close="bookingModal" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
